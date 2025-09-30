@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 irmaos boutique - Loja Online</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-color: #6a4dcf;
+      --secondary-color: #9b7ffc;
+      --background-color: #f7f5fc;
+      --text-color: #333333;
+      --card-bg: #ffffff;
+      --border-color: #e0e0e0;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark {
+      --background-color: #1a1a1a;
+      --text-color: #f0f0f0;
+      --card-bg: #2a2a2a;
+      --border-color: #444;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      padding-bottom: 70px; /* espaço pro menu inferior */
+    }
+
+    /* Container centralizador */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Header */
+    header {
+      background: var(--card-bg);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    .search-bar {
+      flex: 1;
+      margin: 0 10px;
+      display: flex;
+      align-items: center;
+      background: #f0ecfb;
+      border-radius: 20px;
+      padding: 6px 10px;
+    }
+
+    body.dark .search-bar {
+      background: #333;
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      outline: none;
+      flex: 1;
+      padding: 5px;
+      font-size: 14px;
+      color: var(--text-color);
+    }
+
+    .search-bar i {
+      color: var(--secondary-color);
+      cursor: pointer;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--primary-color);
+    }
+
+    /* Seções */
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 20px 0 10px;
+      color: var(--primary-color);
+    }
+
+    /* Coleções */
+    .collections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .collection-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .collection-card img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    .collection-info {
+      padding: 8px;
+    }
+
+    .collection-info h3 {
+      font-size: 14px;
+      margin-bottom: 3px;
+      color: var(--text-color);
+    }
+
+    .collection-info p {
+      font-size: 12px;
+      color: #666;
+    }
+
+    body.dark .collection-info p {
+      color: #aaa;
+    }
+
+    /* Produtos */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 8px;
+    }
+
+    .product-info h3 {
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .product-price {
+      font-weight: bold;
+      color: var(--primary-color);
+      font-size: 12px;
+    }
+
+    /* Menu inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 1000;
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bottom-nav a i {
+      font-size: 18px;
+      margin-bottom: 3px;
+      color: var(--primary-color);
+    }
+
+    .bottom-nav a.active i,
+    .bottom-nav a.active {
+      color: var(--secondary-color);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Loja</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Buscar produtos...">
+      <i class="fas fa-search" id="searchBtn"></i>
+    </div>
+    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+  </header>
+
+  <!-- Conteúdo principal centralizado -->
+  <div class="container">
+    <!-- Coleções -->
+    <h2 class="section-title">Coleções</h2>
+    <div class="collections">
+      <div class="collection-card">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=500&q=80" alt="">
+        <div class="collection-info">
+          <h3>Verão</h3>
+          <p>Roupas leves e coloridas</p>
+        </div>
+      </div>
+      <div class="collection-card">
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80" alt="">
+        <div class="collection-info">
+          <h3>Inverno</h3>
+          <p>Casacos e jaquetas quentinhas</p>
+        </div>
+      </div>
+      <div class="collection-card">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=500&q=80" alt="">
+        <div class="collection-info">
+          <h3>Esporte</h3>
+          <p>Roupas confortáveis para atividade</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produtos -->
+    <h2 class="section-title">Produtos</h2>
+    <div class="products">
+      <div class="product-card" onclick="window.location.href='produtos.html?id=1'">
+        <img src="vestidos.jpg" alt="">
+        <div class="product-info">
+          <h3>Vestidos</h3>
+          <div class="product-price">R$ 89,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=2'">
+        <img src="bory.jpg" alt="">
+        <div class="product-info">
+          <h3>Borys</h3>
+          <div class="product-price">R$ 129,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=3'">
+        <img src="blusa.jpg" alt="">
+        <div class="product-info">
+          <h3>Blusa</h3>
+          <div class="product-price">R$ 99,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=4'">
+        <img src="borys.jpg" alt="">
+        <div class="product-info">
+          <h3>Bory</h3>
+          <div class="product-price">R$ 79,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=5'">
+        <img src="cropped manga longa.jpg" alt="">
+        <div class="product-info">
+          <h3>Cropped manga longa</h3>
+          <div class="product-price">R$ 57,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=6'">
+        <img src="cropped.jpg" alt="">
+        <div class="product-info">
+          <h3>Cropped</h3>
+          <div class="product-price">R$ 90,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=7'">
+        <img src="calca.jpg" alt="">
+        <div class="product-info">
+          <h3>Calças</h3>
+          <div class="product-price">R$ 46,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=8'">
+        <img src="saia short.jpg" alt="">
+        <div class="product-info">
+          <h3>Saia short</h3>
+          <div class="product-price">R$ 68,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=9'">
+        <img src="saia.jpg" alt="">
+        <div class="product-info">
+          <h3>Saia</h3>
+          <div class="product-price">R$ 29,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=10'">
+        <img src="short jeans.jpg" alt="">
+        <div class="product-info">
+          <h3>Short jeans</h3>
+          <div class="product-price">R$ 89,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=11'">
+        <img src="short.jpg" alt="">
+        <div class="product-info">
+          <h3>Short</h3>
+          <div class="product-price">R$ 68,90</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="window.location.href='produtos.html?id=12'">
+        <img src="vestido.jpg" alt="">
+        <div class="product-info">
+          <h3>Vestido</h3>
+          <div class="product-price">R$ 88,90</div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Menu inferior -->
+  <nav class="bottom-nav">
+    <a href="contato.html"><i class="fas fa-user"></i>Contato</a>
+    <a href="sobre.html" class="active"><i class="fas fa-info-circle"></i>Sobre Nós</a>
+  </nav>
+
+  <script>
+    // Tema
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
+
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      if (document.body.classList.contains('dark')) {
+        localStorage.setItem('theme', 'dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        localStorage.setItem('theme', 'light');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      }
+    });
+
+    // Busca
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const products = document.querySelectorAll('.product-card');
+
+    function filterProducts() {
+      const query = searchInput.value.toLowerCase();
+      products.forEach(product => {
+        const title = product.querySelector('h3').textContent.toLowerCase();
+        product.style.display = title.includes(query) ? 'block' : 'none';
+      });
+    }
+
+    searchBtn.addEventListener('click', filterProducts);
+    searchInput.addEventListener('keyup', filterProducts);
+  </script>
+
+</body>
+</html>
